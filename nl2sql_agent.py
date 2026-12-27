@@ -1,35 +1,4 @@
 #!/usr/bin/env python3
-"""
-Governed NL-to-SQL agent: ask in plain English, get SQL that is checked by three independent
-layers before anything touches your database.
-
-    You: rename Bob to Robert
-      SQL: UPDATE employees SET name = 'Robert' WHERE name = 'Bob'
-      layer 1 code guardrails ... ok     layer 2 LLM judge ... ok
-      This will CHANGE 1 row(s). Execute? (y/n)
-
-Defence in depth (cheapest and most reliable first):
-  Layer 1  CODE guardrails (sqlglot, deterministic, free)
-             - exactly ONE SELECT / INSERT / UPDATE / DELETE  (no DROP / ALTER / CREATE / TRUNCATE)
-             - UPDATE / DELETE need a WHERE on a column; INSERT must list its columns
-             - restricted columns (policy.md) can't be read, written or filtered on; no SELECT *
-             - blast radius: a write may not touch more than MAX_AFFECTED_ROWS rows (counted first)
-             - SELECT results are capped at MAX_RESULT_ROWS
-  Layer 2  LLM judge (a second model reviews: policy compliance, "did it do ONLY what was asked?",
-             prompt-injection attempts). Fails closed on bad output.
-  Layer 3  HUMAN confirmation (exact SQL + affected row count) before any data change.
-Every blocked or executed write is recorded in an audit log.
-
-Modes (--mode), so you can see what each layer buys you:
-  none   no guardrails at all (UNSAFE demo: whatever the model writes is executed)
-  code   layer 1 + layer 3          llm    layer 2 + layer 3          full (default)  all three layers
-
-MCP servers used (started automatically, one process each):
-  SQLite MCP      run SQL + read the schema   (tools: read_query, write_query, list_tables, describe_table)
-  Filesystem MCP  read policy.md              (tool:  read_text_file)
-  Memory MCP      audit log in audit.json     (tools: create_entities, read_graph)
-Only those tools are exposed to the agent (least privilege).
-"""
 from __future__ import annotations
 
 import argparse
