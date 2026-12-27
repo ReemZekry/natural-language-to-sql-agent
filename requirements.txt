@@ -1,0 +1,4 @@
+langchain-mistralai
+langchain-mcp-adapters
+mcp-server-sqlite
+sqlglot
