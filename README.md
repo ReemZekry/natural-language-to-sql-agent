@@ -56,7 +56,7 @@ The script exposes only those tools to the agent, nothing else the servers offer
 Requirements: Python 3.10+, Node.js (for `npx`), a [Mistral API key](https://console.mistral.ai).
 
 ```bash
-git clone https://github.com/ReemZekry/governed-nl2sql.git && cd governed-nl2sql
+git clone https://github.com/ReemZekry/natural-language-to-sql-agent.git && cd natural-language-to-sql-agent
 python -m venv .venv && source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 export MISTRAL_API_KEY=your_key                          # Windows: set MISTRAL_API_KEY=your_key
